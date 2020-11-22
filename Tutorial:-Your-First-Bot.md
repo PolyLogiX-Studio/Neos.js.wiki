@@ -46,3 +46,54 @@ Neos.on("friendAdded", (request)=>{
  }
 })
 ```
+
+Your bot will now accept All incoming Friend Requests!
+
+## Handling Messages with CommandExtended
+
+For Handling messages we will be using CommandHandler developed with @RoxxyBoxy and CommandExtended to do anything we could possibly want by sending the bot a message.
+
+Before we define commands we need to import both libraries. As of 1.7.x these plugins ship natively with Neos.js and are available via a deep require!
+
+```js
+const CommandHandler = require("@bombitmanbomb/neosjs/Plugins/CommandHandler")
+const CommandExtended = require("@bombitmanbomb/neosjs/Plugins/CommandExtended")
+```
+
+_As of 1.7.6 no docs exist for Plugins. If you use an editor like VSCode they are set up with proper IntelliSense_
+
+Initialize CommandExtended like so:
+
+```js
+const Command = new CommandExtended(new CommandHandler(Neos))
+```
+
+This will set internal values so the modules can communicate.
+
+CommandExtended has many features but we will primarily be using only Add and Run.
+
+### Writing a Ping command with Contexts
+
+This is one of the most straightforward commands we can write with Neos.js
+
+We will also be defining Indexes for the /help and /usage commands natively implemented by CommandExtended
+
+```js
+function Ping(Handler){
+ Handler.Reply("pong!");
+}
+Command.Add("ping", Ping, {
+ index:"Test Response Time", // Define Help Context
+ usage:"/ping" // Define Usage Context
+});
+```
+
+This code adds `/ping`. `/help ping`, and `/usage ping`
+
+Now that we have the command set up, we need the bot to know to run commands when it receives a message. This uses `Command.Run`
+
+```js
+Neos.on("messageReceived", Command.Run)
+```
+
+And that's it! Neos.js will now parse all incoming messages to the Commands
