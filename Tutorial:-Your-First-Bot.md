@@ -126,4 +126,47 @@ Neos.SendTextMessage(UserId, Sender.Username + ":" + Args[1]).then(()=>{
 }
 ```
 
-Quite a bit more complex! But there are barely any limits on what you can do!
+Quite a bit more complex! But there are barely any limits on what you can do! Now like before we plug the command into the Command module.
+
+```js
+Command.Add("relay", Relay, {
+ index:"Relay a message to another user.",
+ usage:'/relay "User" "Message"'
+})
+```
+
+The command is now set up!
+
+But we still cant use any of this, we need to Turn On the client. There are 2 steps to this.
+
+## Turning On Neos.js
+
+### Error Handling
+
+No errors are explicitly handled in neos.js unless they would absolutely break everything, for safety we will add a general error handler.
+
+```js
+Neos.on("error", (err)=>console.trace(err))
+```
+
+### Running Code before Logged In
+
+Another thing to keep in mind is that running any code that would require authentication before logging in a user will result in an error. For this we have an event that runs After the user is logged in, this is similar to Discord.js's `on ready`.
+
+```js
+Neos.on("login", ()=>{
+// Code goes here
+})
+```
+
+## Logging In
+
+You need to use your Credentials for this, So it's reccomend to create an account specifically for your bot. I will be using Fake Credentials in this to show how to define.
+
+```js
+Neos.Login("TotallyRealEmail@google.com","Password", /*If we had a session token we could use it here*/ null, "aUniqueIdentifierTokenForYourBot")
+```
+
+If the given credentials are valid your bot is now Live!
+
+# Full Code
