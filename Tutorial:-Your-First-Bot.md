@@ -1,6 +1,6 @@
 # My First Bot
 
-In this article I'm going to shown the basics of using Neos.js to build a bot account.
+In this article I'm going to show the basics of using Neos.js to build a bot account.
 
 We will learn how to:
 * Authenticate the Bot
