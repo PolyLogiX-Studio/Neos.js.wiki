@@ -170,3 +170,48 @@ Neos.Login("TotallyRealEmail@google.com","Password", /*If we had a session token
 If the given credentials are valid your bot is now Live!
 
 # Full Code
+
+```js
+const Neosjs = require("@bombitmanbomb/neosjs");
+const CommandHandler = require("@bombitmanbomb/neosjs/Plugins/CommandHandler")
+const CommandExtended = require("@bombitmanbomb/neosjs/Plugins/CommandExtended")
+
+const Neos = new Neosjs({OnlineState:"Online"}) //Optional Param
+const Command = new CommandExtended(new CommandHandler(Neos))
+
+Neos.on("messageReceived", Command.Run)
+
+Neos.on("friendAdded", (request)=>{
+ if (request.friendStatus === "Requested") { // check if request
+  Neos.AddFriend(request.FriendUserId)
+ }
+})
+
+//Commands
+Command.Add("ping", (Handler)=>{ //es6 arrow syntax
+ Handler.Reply("pong!");
+}, {
+ index:"Test Response Time", // Define Help Context
+ usage:"/ping" // Define Usage Context
+});
+
+
+async function Relay(Handler, SenderId, Args){
+ if (Args.length!==2) return Handler.Usage() // this will respond with the Usage Context if there are not the right number of arguments.
+ var UserId //Define a variable for UserId to send to.
+ if (Args[0].startsWith("U-")){
+  UserId = Args[0] // Argument is a UserId
+ } else {
+ //Username passed, Fetch a user using this name
+ let user = await Neos.GetUserByName(Args[0]);
+ if (user.Id == null) return Handler.Reply("Invalid User \""+ Args[0]+"\"") // User passed is not a valid username
+ UserId = user.Id
+ }
+
+//Now we have the User ID, Relay the message.
+let Sender = await Neos.GetUser(SenderId)
+Neos.SendTextMessage(UserId, Sender.Username + ":" + Args[1]).then(()=>{
+ Handler.Reply("Sent!")
+})
+}
+```
