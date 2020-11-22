@@ -180,13 +180,15 @@ const Neos = new Neosjs({OnlineState:"Online"}) //Optional Param
 const Command = new CommandExtended(new CommandHandler(Neos))
 
 Neos.on("messageReceived", Command.Run)
-
+Neos.on("error", (err)=>console.trace(err))
 Neos.on("friendAdded", (request)=>{
  if (request.friendStatus === "Requested") { // check if request
   Neos.AddFriend(request.FriendUserId)
  }
 })
-
+Neos.on("login", ()=>{
+console.log(Neos.CurrentUser.Username + " Logged in")
+});
 //Commands
 Command.Add("ping", (Handler)=>{ //es6 arrow syntax
  Handler.Reply("pong!");
@@ -214,4 +216,11 @@ Neos.SendTextMessage(UserId, Sender.Username + ":" + Args[1]).then(()=>{
  Handler.Reply("Sent!")
 })
 }
+
+Command.Add("relay", Relay, {
+ index:"Relay a message to another user.",
+ usage:'/relay "User" "Message"'
+})
+
+Neos.Login("TotallyRealEmail@google.com","Password", /*If we had a session token we could use it here*/ null, "aUniqueIdentifierTokenForYourBot")
 ```
