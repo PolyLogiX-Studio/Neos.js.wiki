@@ -113,7 +113,17 @@ async function Relay(Handler, SenderId, Args){
   UserId = Args[0] // Argument is a UserId
  } else {
  //Username passed, Fetch a user using this name
- let user = await Neos.GetUser
+ let user = await Neos.GetUserByName(Args[0]);
+ if (user.Id == null) return Handler.Reply("Invalid User \""+ Args[0]+"\"") // User passed is not a valid username
+ UserId = user.Id
  }
+
+//Now we have the User ID, Relay the message.
+let Sender = await Neos.GetUser(SenderId)
+Neos.SendTextMessage(UserId, Sender.Username + ":" + Args[1]).then(()=>{
+ Handler.Reply("Sent!")
+})
 }
 ```
+
+Quite a bit more complex! But there are barely any limits on what you can do!
