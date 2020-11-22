@@ -79,10 +79,9 @@ This is one of the most straightforward commands we can write with Neos.js
 We will also be defining Indexes for the /help and /usage commands natively implemented by CommandExtended
 
 ```js
-function Ping(Handler){
+Command.Add("ping", (Handler)=>{ //es6 arrow syntax
  Handler.Reply("pong!");
-}
-Command.Add("ping", Ping, {
+}, {
  index:"Test Response Time", // Define Help Context
  usage:"/ping" // Define Usage Context
 });
@@ -96,4 +95,25 @@ Now that we have the command set up, we need the bot to know to run commands whe
 Neos.on("messageReceived", Command.Run)
 ```
 
-And that's it! Neos.js will now parse all incoming messages to the Commands
+And that's it! Neos.js will now parse all incoming messages to the Commands.
+
+Let's add something a little more complex, a Relay command.
+
+### Adding a Relay command
+
+For this command we will be using the Handler, Arguments, and Neos.js to fetch user info. First we build the command function.
+
+This function will require 2 arguments, a User, and a Message. This will also be an Asynchronous function, as we will be dealing with Networked data.
+
+```js
+async function Relay(Handler, SenderId, Args){
+ if (Args.length!==2) return Handler.Usage() // this will respond with the Usage Context if there are not the right number of arguments.
+ var UserId //Define a variable for UserId to send to.
+ if (Args[0].startsWith("U-")){
+  UserId = Args[0] // Argument is a UserId
+ } else {
+ //Username passed, Fetch a user using this name
+ let user = await Neos.GetUser
+ }
+}
+```
