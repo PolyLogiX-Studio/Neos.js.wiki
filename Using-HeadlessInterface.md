@@ -6,6 +6,6 @@ const HeadlessInterface = require("@bombitmanbomb/neosjs/Plugins/HeadlessInterfa
 const Server = new HeadlessInterface("C:path/to/headless/folder"); // Requires having Mono on Linux
 Server.on("ready", (sessionId)=>{
   Server.Send("invite bombitmanbomb").then((response)=>console.log(response)) // "Invite Sent!"
-  console.log(`session ${sessionId} started`)
+  console.log(`session ${sessionId} started`) // You can use this with neos.js to get server info!
 })
 ```
